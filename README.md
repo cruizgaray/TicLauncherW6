@@ -22,6 +22,35 @@ Launcher ligero y cliente nativo de **Gemini** para **TicWatch Pro 5** y **TicWa
 
 ---
 
+## Cómo configurar Gemini (paso a paso)
+
+**Importante:** El APK no incluye ninguna API Key por seguridad. Cada usuario debe crear y usar su propia clave gratuita de Google AI Studio.
+
+1. **Obtén tu API Key gratuita de Gemini:**
+   * Entra a [Google AI Studio](https://aistudio.google.com/app/apikey) con tu cuenta de Google.
+   * Pulsa **"Create API key"** y copia la clave generada (empieza por `AIza...`).
+   * *No compartas esa clave públicamente.*
+
+2. **Otorga el permiso de micrófono al servicio de voz del reloj (obligatorio en Wear OS 4):**
+   En los TicWatch Pro 5 / Atlas, `SpeechRecognizer` usa `com.google.android.tts`. Sin este permiso el reloj dirá *"Falta permiso de micrófono"*:
+   ```powershell
+   adb -s IP:PUERTO shell pm grant com.google.android.tts android.permission.RECORD_AUDIO
+   adb -s IP:PUERTO shell appops set com.google.android.tts RECORD_AUDIO allow
+   ```
+
+3. **Guarda tu clave en el reloj desde tu PC (sin escribirla en la pantalla pequeña):**
+   ```powershell
+   adb -s IP:PUERTO shell am start -n com.ticwatch.w6launcher/.MainActivity --es gemini_api_key "TU_GEMINI_API_KEY"
+   ```
+   *(La clave se guarda localmente en el reloj y no se borra al actualizar el APK).*
+
+4. **Úsalo:**
+   * Abre **TicLauncher W6** → pulsa la burbuja **Gemini** → toca el **micrófono** y habla en español.
+   * Gemini responde en pantalla y lee la respuesta en voz alta (**TTS**). Incluye búsqueda web en tiempo real (*Google Search Grounding*) para clima, noticias y datos actuales.
+   * En **Ajustes W6** puedes activar/desactivar la voz TTS y cambiar entre `gemini-2.5-flash` y `gemini-2.0-flash`.
+
+---
+
 ## Instalación en TicWatch Pro 5 / Atlas (por Wi-Fi, sin cable especial)
 
 1. En el reloj: **Ajustes → Sistema → Acerca de → Versiones → pulsa 7 veces en Número de compilación**.
@@ -30,15 +59,13 @@ Launcher ligero y cliente nativo de **Gemini** para **TicWatch Pro 5** y **TicWa
    ```powershell
    adb pair IP:PUERTO_PAIR CODIGO
    ```
-4. Conecta, instala el APK de *Releases*, otorga el permiso de micrófono a `com.google.android.tts` (necesario en Wear OS 4 para `SpeechRecognizer`) y carga **tu propia** API Key de [Google AI Studio](https://aistudio.google.com/):
+4. Conecta e instala el APK descargado desde **Releases**:
    ```powershell
    adb connect IP:PUERTO
    adb -s IP:PUERTO install -r -g TicLauncherW6-v1.0.0.apk
-   adb -s IP:PUERTO shell pm grant com.google.android.tts android.permission.RECORD_AUDIO
-   adb -s IP:PUERTO shell appops set com.google.android.tts RECORD_AUDIO allow
-   adb -s IP:PUERTO shell am start -n com.ticwatch.w6launcher/.MainActivity --es gemini_api_key "TU_GEMINI_API_KEY"
    ```
-5. En el reloj, ve a **Ajustes → General → Botón lateral** y asigna **TicLauncher W6** al botón superior para abrirlo con 1 toque. *(La corona central sigue volviendo a la carátula).*
+5. Sigue los **pasos 2 y 3 de la sección de Gemini** arriba para habilitar el micrófono y cargar tu clave.
+6. En el reloj, ve a **Ajustes → General → Botón lateral** y asigna **TicLauncher W6** al botón superior para abrirlo con 1 toque. *(La corona central sigue volviendo a la carátula y deslizar desde la izquierda cierra el launcher).*
 
 ---
 
