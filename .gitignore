@@ -1,0 +1,26 @@
+# Android / Gradle
+*.iml
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local config & secrets (NEVER commit)
+local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# Binaries / temporary files
+*.apk
+*.apkm
+*.aab
+*.log
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db

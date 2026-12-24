@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TicLauncher W6</string>
+    <string name="gemini_label">Gemini</string>
+    <string name="settings_label">Ajustes</string>
+    <string name="mic_permission_needed">Se necesita permiso de micrófono para hablar con Gemini.</string>
+</resources>
