@@ -35,7 +35,7 @@ class GeminiClient(private val configStore: GeminiConfigStore) {
             )
         }
 
-        val model = configStore.model.trim().ifBlank { "gemini-2.5-flash" }
+        val model = configStore.model.trim().ifBlank { "gemini-3.5-flash-lite" }
         val firstTry = executeRequest(apiKey, model, prompt, history, enableSearch = true)
         if (firstTry is GeminiResult.Success) {
             return@withContext firstTry

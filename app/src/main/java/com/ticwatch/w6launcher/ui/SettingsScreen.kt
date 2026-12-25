@@ -50,7 +50,7 @@ fun SettingsScreen(
     val listState = rememberScalingLazyListState()
     var ttsEnabled by remember { mutableStateOf(configStore.ttsEnabled) }
     var selectedModel by remember { mutableStateOf(configStore.model) }
-    val models = remember { listOf("gemini-2.5-flash", "gemini-2.0-flash") }
+    val models = remember { listOf("gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash") }
     val hasKey = configStore.hasApiKey()
 
     Scaffold(

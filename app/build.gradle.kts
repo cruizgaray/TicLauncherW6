@@ -23,11 +23,11 @@ android {
         applicationId = "com.ticwatch.w6launcher"
         minSdk = 33
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
 
         buildConfigField("String", "DEFAULT_GEMINI_API_KEY", "\"$escapedGeminiKey\"")
-        buildConfigField("String", "DEFAULT_GEMINI_MODEL", "\"gemini-2.5-flash\"")
+        buildConfigField("String", "DEFAULT_GEMINI_MODEL", "\"gemini-3.5-flash-lite\"")
     }
 
     buildTypes {
