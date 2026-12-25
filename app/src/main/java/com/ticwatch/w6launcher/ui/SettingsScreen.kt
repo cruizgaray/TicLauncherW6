@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,7 @@ import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Scaffold
 import androidx.wear.compose.material.Text
 import androidx.wear.compose.material.TimeText
+import com.ticwatch.w6launcher.R
 import com.ticwatch.w6launcher.gemini.GeminiConfigStore
 import com.ticwatch.w6launcher.theme.W6Palette
 
@@ -72,7 +74,7 @@ fun SettingsScreen(
         ) {
             item(key = "title") {
                 Text(
-                    text = "Ajustes W6",
+                    text = stringResource(R.string.settings_label),
                     color = W6Palette.Primary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -97,13 +99,13 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = if (hasKey) "API Key lista" else "Sin API Key",
+                            text = if (hasKey) stringResource(R.string.api_key_ready) else stringResource(R.string.api_key_missing),
                             color = W6Palette.TextPrimary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                         )
                         Text(
-                            text = if (hasKey) "Guardada en el reloj" else "Usa deploy_watch.ps1",
+                            text = if (hasKey) stringResource(R.string.api_key_saved_hint) else stringResource(R.string.api_key_setup_hint),
                             color = W6Palette.TextSecondary,
                             fontSize = 10.sp,
                         )
@@ -134,7 +136,7 @@ fun SettingsScreen(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = if (ttsEnabled) "Voz TTS: Activa" else "Voz TTS: Silencio",
+                        text = if (ttsEnabled) stringResource(R.string.tts_on) else stringResource(R.string.tts_off),
                         color = W6Palette.TextPrimary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,

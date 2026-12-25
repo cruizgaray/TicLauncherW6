@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TicLauncher W6</string>
+    <string name="gemini_label">Gemini</string>
+    <string name="settings_label">Einstellungen W6</string>
+    <string name="choose_view">Ansicht wählen</string>
+    <string name="view_planet">Planet</string>
+    <string name="view_grid">Raster</string>
+    <string name="view_list">Liste</string>
+    <string name="view_chip">Ansicht</string>
+    <string name="icons_material">Symbole: Material</string>
+    <string name="icons_original">Symbole: Original</string>
+    <string name="tap_and_speak">Tippen &amp; sprechen</string>
+    <string name="setup_api_key">API Key festlegen</string>
+    <string name="open_settings">Einstellungen</string>
+    <string name="gemini_ready_prompt">Tippe auf das Mikrofon und stelle eine Frage.</string>
+    <string name="gemini_missing_key_hint">Lege deinen API Key in den Einstellungen oder per ADB fest.</string>
+    <string name="gemini_missing_key_error">Gemini API Key fehlt. Per ADB oder local.properties setzen.</string>
+    <string name="gemini_thinking">Denke nach…</string>
+    <string name="gemini_read">Vorlesen</string>
+    <string name="gemini_empty_reply">Gemini hat keinen Text zurückgegeben.</string>
+    <string name="gemini_network_error">Keine Verbindung oder Netzwerkfehler: %1$s</string>
+    <string name="gemini_unknown_error">unbekannt</string>
+    <string name="mic_permission_needed">Mikrofonberechtigung erforderlich.</string>
+    <string name="mic_permission_denied">Mikrofonberechtigung verweigert.</string>
+    <string name="speech_unavailable">Spracherkennung auf dieser Uhr nicht verfügbar.</string>
+    <string name="speech_no_match">Nicht verstanden. Bitte erneut versuchen.</string>
+    <string name="speech_timeout">Zeitüberschreitung.</string>
+    <string name="speech_network_error">Netzwerkfehler bei der Erkennung.</string>
+    <string name="speech_generic_error">Sprachfehler (%1$d).</string>
+    <string name="speech_empty">Keine Sprache erkannt.</string>
+    <string name="api_key_ready">API Key bereit</string>
+    <string name="api_key_missing">Kein API Key</string>
+    <string name="api_key_saved_hint">Auf der Uhr gespeichert</string>
+    <string name="api_key_setup_hint">deploy_watch.ps1 nutzen</string>
+    <string name="tts_on">TTS-Stimme: Ein</string>
+    <string name="tts_off">TTS-Stimme: Aus</string>
+</resources>

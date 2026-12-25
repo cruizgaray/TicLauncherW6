@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -58,6 +59,7 @@ import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Scaffold
 import androidx.wear.compose.material.Text
 import androidx.wear.compose.material.TimeText
+import com.ticwatch.w6launcher.R
 import com.ticwatch.w6launcher.gemini.ChatMessage
 import com.ticwatch.w6launcher.gemini.GeminiClient
 import com.ticwatch.w6launcher.gemini.GeminiConfigStore
@@ -79,14 +81,13 @@ fun GeminiScreen(
     var isListening by remember { mutableStateOf(false) }
     var isThinking by remember { mutableStateOf(false) }
     var lastPrompt by remember { mutableStateOf("") }
+    val readyPrompt = stringResource(R.string.gemini_ready_prompt)
+    val missingKeyHint = stringResource(R.string.gemini_missing_key_hint)
+    val micDeniedMsg = stringResource(R.string.mic_permission_denied)
+    val thinkingMsg = stringResource(R.string.gemini_thinking)
+
     var responseText by remember {
-        mutableStateOf(
-            if (configStore.hasApiKey()) {
-                "Pulsa el micrófono y hazme una pregunta."
-            } else {
-                "Configura tu API Key en Ajustes o por ADB para activar Gemini."
-            }
-        )
+        mutableStateOf(if (configStore.hasApiKey()) readyPrompt else missingKeyHint)
     }
     var isError by remember { mutableStateOf(false) }
     val history = remember { mutableStateListOf<ChatMessage>() }
@@ -142,7 +143,7 @@ fun GeminiScreen(
             voiceController.startListening()
         } else {
             isError = true
-            responseText = "Permiso de micrófono denegado."
+            responseText = micDeniedMsg
         }
     }
 
@@ -275,7 +276,7 @@ fun GeminiScreen(
                         .padding(12.dp),
                 ) {
                     Text(
-                        text = if (isThinking) "Pensando..." else responseText,
+                        text = if (isThinking) thinkingMsg else responseText,
                         color = if (isError) W6Palette.Error else W6Palette.TextPrimary,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
@@ -295,7 +296,7 @@ fun GeminiScreen(
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                     ) {
                         Text(
-                            text = "Abrir Ajustes",
+                            text = stringResource(R.string.open_settings),
                             color = W6Palette.Primary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
@@ -320,7 +321,7 @@ fun GeminiScreen(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Leer",
+                            text = stringResource(R.string.gemini_read),
                             color = W6Palette.TextPrimary,
                             fontSize = 11.sp,
                         )

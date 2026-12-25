@@ -9,6 +9,7 @@ import java.io.InputStreamReader
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Locale
 
 sealed class GeminiResult {
     data class Success(val text: String) : GeminiResult()
@@ -84,6 +85,7 @@ class GeminiClient(private val configStore: GeminiConfigStore) {
                 }
             )
 
+            val languageName = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH).ifBlank { "English" }
             val payload = JSONObject().apply {
                 put(
                     "system_instruction",
@@ -92,10 +94,10 @@ class GeminiClient(private val configStore: GeminiConfigStore) {
                         JSONArray().put(
                             JSONObject().put(
                                 "text",
-                                "Eres Gemini en un smartwatch Wear OS con búsqueda web en tiempo real. " +
-                                    "Responde SIEMPRE en español, de forma breve, clara y directa " +
-                                    "(máximo 2-3 frases cortas, sin markdown ni listas largas). " +
-                                    "Si te preguntan por clima, noticias o datos actuales, usa la búsqueda web."
+                                "You are Gemini on a Wear OS smartwatch with live web search. " +
+                                    "ALWAYS reply in $languageName, briefly, clearly and directly " +
+                                    "(maximum 2-3 short sentences, no markdown or long lists). " +
+                                    "For weather, news or current facts, use web search."
                             )
                         )
                     )

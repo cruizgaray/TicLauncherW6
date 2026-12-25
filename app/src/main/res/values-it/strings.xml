@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TicLauncher W6</string>
+    <string name="gemini_label">Gemini</string>
+    <string name="settings_label">Impostazioni W6</string>
+    <string name="choose_view">Scegli vista</string>
+    <string name="view_planet">Pianeta</string>
+    <string name="view_grid">Griglia</string>
+    <string name="view_list">Lista</string>
+    <string name="view_chip">Vista</string>
+    <string name="icons_material">Icone: Material</string>
+    <string name="icons_original">Icone: Originali</string>
+    <string name="tap_and_speak">Tocca e parla</string>
+    <string name="setup_api_key">Imposta API Key</string>
+    <string name="open_settings">Apri Impostazioni</string>
+    <string name="gemini_ready_prompt">Tocca il microfono e fai una domanda.</string>
+    <string name="gemini_missing_key_hint">Imposta la API Key nelle Impostazioni o tramite ADB.</string>
+    <string name="gemini_missing_key_error">API Key Gemini mancante. Impostala via ADB o local.properties.</string>
+    <string name="gemini_thinking">Sto pensando…</string>
+    <string name="gemini_read">Leggi</string>
+    <string name="gemini_empty_reply">Gemini non ha restituito testo.</string>
+    <string name="gemini_network_error">Nessuna connessione o errore di rete: %1$s</string>
+    <string name="gemini_unknown_error">sconosciuto</string>
+    <string name="mic_permission_needed">Autorizzazione microfono necessaria.</string>
+    <string name="mic_permission_denied">Autorizzazione microfono negata.</string>
+    <string name="speech_unavailable">Riconoscimento vocale non disponibile su questo orologio.</string>
+    <string name="speech_no_match">Non ho capito. Riprova.</string>
+    <string name="speech_timeout">Tempo scaduto.</string>
+    <string name="speech_network_error">Errore di rete nella trascrizione.</string>
+    <string name="speech_generic_error">Errore vocale (%1$d).</string>
+    <string name="speech_empty">Nessuna voce rilevata.</string>
+    <string name="api_key_ready">API Key pronta</string>
+    <string name="api_key_missing">Nessuna API Key</string>
+    <string name="api_key_saved_hint">Salvata sull\'orologio</string>
+    <string name="api_key_setup_hint">Usa deploy_watch.ps1</string>
+    <string name="tts_on">Voce TTS: Attiva</string>
+    <string name="tts_off">Voce TTS: Muto</string>
+</resources>

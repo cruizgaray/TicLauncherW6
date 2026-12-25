@@ -7,6 +7,7 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
+import com.ticwatch.w6launcher.R
 import java.util.Locale
 
 class VoiceAssistantController(
@@ -27,12 +28,12 @@ class VoiceAssistantController(
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            val esLocale = Locale("es", "ES")
-            val result = tts?.setLanguage(esLocale)
+            val deviceLocale = Locale.getDefault()
+            val result = tts?.setLanguage(deviceLocale)
             ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
                 result != TextToSpeech.LANG_NOT_SUPPORTED
             if (!ttsReady) {
-                tts?.language = Locale.getDefault()
+                tts?.language = Locale.ENGLISH
                 ttsReady = true
             }
         }
@@ -41,7 +42,7 @@ class VoiceAssistantController(
     fun startListening() {
         stopSpeaking()
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
-            onError("Reconocimiento de voz no disponible en este reloj.")
+            onError(context.getString(R.string.speech_unavailable))
             return
         }
 
@@ -63,12 +64,12 @@ class VoiceAssistantController(
                     override fun onError(error: Int) {
                         onListeningChanged(false)
                         val msg = when (error) {
-                            SpeechRecognizer.ERROR_NO_MATCH -> "No entendí. Intenta de nuevo."
-                            SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Tiempo de espera agotado."
+                            SpeechRecognizer.ERROR_NO_MATCH -> context.getString(R.string.speech_no_match)
+                            SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> context.getString(R.string.speech_timeout)
                             SpeechRecognizer.ERROR_NETWORK,
-                            SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Error de red al transcribir."
-                            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Falta permiso de micrófono."
-                            else -> "Error de voz ($error)."
+                            SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> context.getString(R.string.speech_network_error)
+                            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> context.getString(R.string.mic_permission_needed)
+                            else -> context.getString(R.string.speech_generic_error, error)
                         }
                         onError(msg)
                     }
@@ -83,7 +84,7 @@ class VoiceAssistantController(
                         if (text.isNotEmpty()) {
                             onFinalText(text)
                         } else {
-                            onError("No se detectó voz.")
+                            onError(context.getString(R.string.speech_empty))
                         }
                     }
 
@@ -103,9 +104,10 @@ class VoiceAssistantController(
             }
         }
 
+        val languageTag = Locale.getDefault().toLanguageTag()
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-ES")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
         }

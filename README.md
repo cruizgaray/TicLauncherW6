@@ -17,6 +17,7 @@ Launcher ligero y cliente nativo de **Gemini** para **TicWatch Pro 5** y **TicWa
 * **Integración nativa:** `windowSwipeToDismiss` activo (deslizar desde la izquierda vuelve a la carátula) y soporte completo de **corona giratoria**.
 
 ### 2. Gemini nativo con voz + búsqueda web en tiempo real + TTS
+* **Multilenguaje automático (`v1.1.0`):** interfaz, reconocimiento de voz, TTS y respuestas de Gemini se adaptan al idioma del reloj (**English, Español, Português, Français, Deutsch, Italiano**).
 * Hablas al reloj → transcribe con el reconocedor de voz del reloj → consulta **`gemini-2.5-flash` / `gemini-2.0-flash`** con **Google Search Grounding** (clima, noticias y datos actuales) → muestra la respuesta en pantalla y la lee en voz alta por el altavoz.
 * Incluye *fallback* automático si una cuenta o modelo no tiene habilitado `google_search`.
 

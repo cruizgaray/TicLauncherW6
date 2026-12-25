@@ -69,6 +69,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -80,6 +81,7 @@ import androidx.wear.compose.foundation.rotary.rotaryScrollable
 import androidx.wear.compose.material.CircularProgressIndicator
 import androidx.wear.compose.material.Icon
 import androidx.wear.compose.material.Text
+import com.ticwatch.w6launcher.R
 import com.ticwatch.w6launcher.data.LaunchableApp
 import com.ticwatch.w6launcher.theme.W6Palette
 import kotlinx.coroutines.launch
@@ -715,13 +717,13 @@ private fun FocusArcListView(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "Gemini",
+                                    text = stringResource(R.string.gemini_label),
                                     color = Color.White,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
                                 )
                                 Text(
-                                    text = if (hasApiKey) "Pulsa y habla" else "Configurar API Key",
+                                    text = if (hasApiKey) stringResource(R.string.tap_and_speak) else stringResource(R.string.setup_api_key),
                                     color = Color.White.copy(alpha = 0.90f),
                                     fontSize = 9.sp,
                                 )
@@ -750,7 +752,7 @@ private fun FocusArcListView(
                             }
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "Ajustes W6",
+                                text = stringResource(R.string.settings_label),
                                 color = if (isFocused) Color.White else Color(0xFFD5D9E0),
                                 fontSize = if (isFocused) 15.sp else 13.sp,
                                 fontWeight = if (isFocused) FontWeight.SemiBold else FontWeight.Medium,
@@ -835,32 +837,32 @@ private fun ViewModePickerOverlay(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Elegir vista",
+                text = stringResource(R.string.choose_view),
                 color = W6Palette.Primary,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
             )
             PickerOption(
                 icon = Icons.Rounded.BubbleChart,
-                label = "Planeta",
+                label = stringResource(R.string.view_planet),
                 selected = currentMode == LauncherViewMode.BUBBLES,
                 onClick = { onSelect(LauncherViewMode.BUBBLES) },
             )
             PickerOption(
                 icon = Icons.Rounded.GridView,
-                label = "Cuadrícula",
+                label = stringResource(R.string.view_grid),
                 selected = currentMode == LauncherViewMode.GRID,
                 onClick = { onSelect(LauncherViewMode.GRID) },
             )
             PickerOption(
                 icon = Icons.AutoMirrored.Rounded.ViewList,
-                label = "Lista",
+                label = stringResource(R.string.view_list),
                 selected = currentMode == LauncherViewMode.LIST,
                 onClick = { onSelect(LauncherViewMode.LIST) },
             )
             PickerOption(
                 icon = Icons.Rounded.Palette,
-                label = if (useMaterialIcons) "Iconos: Material" else "Iconos: Original",
+                label = if (useMaterialIcons) stringResource(R.string.icons_material) else stringResource(R.string.icons_original),
                 selected = useMaterialIcons,
                 onClick = onToggleIcons,
             )
@@ -921,7 +923,7 @@ private fun ViewSwitchChip(onClick: () -> Unit) {
         )
         Spacer(modifier = Modifier.width(6.dp))
         Text(
-            text = "Vista",
+            text = stringResource(R.string.view_chip),
             color = W6Palette.TextPrimary,
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium,

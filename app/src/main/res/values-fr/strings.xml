@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TicLauncher W6</string>
+    <string name="gemini_label">Gemini</string>
+    <string name="settings_label">Paramètres W6</string>
+    <string name="choose_view">Choisir la vue</string>
+    <string name="view_planet">Planète</string>
+    <string name="view_grid">Grille</string>
+    <string name="view_list">Liste</string>
+    <string name="view_chip">Vue</string>
+    <string name="icons_material">Icônes : Material</string>
+    <string name="icons_original">Icônes : Original</string>
+    <string name="tap_and_speak">Appuyez et parlez</string>
+    <string name="setup_api_key">Configurer API Key</string>
+    <string name="open_settings">Ouvrir Paramètres</string>
+    <string name="gemini_ready_prompt">Appuyez sur le micro et posez une question.</string>
+    <string name="gemini_missing_key_hint">Configurez votre API Key dans Paramètres ou via ADB.</string>
+    <string name="gemini_missing_key_error">API Key Gemini manquante. Configurez-la via ADB ou local.properties.</string>
+    <string name="gemini_thinking">Réflexion…</string>
+    <string name="gemini_read">Lire</string>
+    <string name="gemini_empty_reply">Gemini n\'a renvoyé aucun texte.</string>
+    <string name="gemini_network_error">Pas de connexion ou erreur réseau : %1$s</string>
+    <string name="gemini_unknown_error">inconnue</string>
+    <string name="mic_permission_needed">Autorisation microphone requise.</string>
+    <string name="mic_permission_denied">Autorisation microphone refusée.</string>
+    <string name="speech_unavailable">Reconnaissance vocale indisponible sur cette montre.</string>
+    <string name="speech_no_match">Je n\'ai pas compris. Réessayez.</string>
+    <string name="speech_timeout">Délai d\'attente dépassé.</string>
+    <string name="speech_network_error">Erreur réseau lors de la transcription.</string>
+    <string name="speech_generic_error">Erreur vocale (%1$d).</string>
+    <string name="speech_empty">Aucune voix détectée.</string>
+    <string name="api_key_ready">API Key prête</string>
+    <string name="api_key_missing">Sans API Key</string>
+    <string name="api_key_saved_hint">Enregistrée sur la montre</string>
+    <string name="api_key_setup_hint">Utilisez deploy_watch.ps1</string>
+    <string name="tts_on">Voix TTS : Active</string>
+    <string name="tts_off">Voix TTS : Coupée</string>
+</resources>
