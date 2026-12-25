@@ -46,9 +46,15 @@ Launcher ligero y cliente nativo de **Gemini** para **TicWatch Pro 5** y **TicWa
    *(La clave se guarda localmente en el reloj y no se borra al actualizar el APK).*
 
 4. **Úsalo:**
-   * Abre **TicLauncher W6** → pulsa la burbuja **Gemini** → toca el **micrófono** y habla en español.
-   * Gemini responde en pantalla y lee la respuesta en voz alta (**TTS**). Incluye búsqueda web en tiempo real (*Google Search Grounding*) para clima, noticias y datos actuales.
+   * Abre **TicLauncher W6** → pulsa la burbuja **Gemini** → toca el **micrófono** y habla en tu idioma.
+   * Gemini responde en pantalla y lee la respuesta en voz alta (**TTS**).
    * En **Ajustes W6** puedes activar/desactivar la voz TTS y cambiar entre `gemini-2.5-flash` y `gemini-2.0-flash`.
+
+### Solución rápida de problemas (Gemini)
+* **"Reconocimiento de voz no disponible en este reloj"** *(ocurre en algunos TicWatch Atlas de fábrica)*:
+  Abre **Google Play Store** en el reloj, busca y actualiza **"Reconocimiento y síntesis de voz de Google"** (`com.google.android.tts`), y luego vuelve a ejecutar el comando `pm grant` del paso 2.
+* **"Los datos en tiempo real de la web no están disponibles"** *(clima, noticias, dólar, deportes)*:
+  Las **API Keys gratuitas** de Google AI Studio permiten usar Gemini normalmente, pero devuelven error **`429`** en **Google Search Grounding (`google_search`)**. Para habilitar búsqueda web en vivo, activa facturación (*Pay-as-you-go*) en Google AI Studio. Para evitar datos inventados, la app avisa cuando la búsqueda en vivo no está disponible.
 
 ---
 

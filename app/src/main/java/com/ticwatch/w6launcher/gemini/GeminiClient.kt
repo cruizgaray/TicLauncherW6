@@ -1,5 +1,6 @@
 package com.ticwatch.w6launcher.gemini
 
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -39,6 +40,7 @@ class GeminiClient(private val configStore: GeminiConfigStore) {
         if (firstTry is GeminiResult.Success) {
             return@withContext firstTry
         }
+        Log.w("GeminiClient", "google_search failed: ${(firstTry as GeminiResult.Error).message}")
         // Fallback automático si el modelo/cuenta no permite google_search
         executeRequest(apiKey, model, prompt, history, enableSearch = false)
     }
@@ -86,6 +88,11 @@ class GeminiClient(private val configStore: GeminiConfigStore) {
             )
 
             val languageName = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH).ifBlank { "English" }
+            val searchInstruction = if (enableSearch) {
+                "You have live Google Search enabled. Always search for current weather, news or real-time facts and report the exact current value."
+            } else {
+                "Live web search is NOT available right now. Do NOT guess current temperatures, news or live values; briefly say real-time web data is unavailable."
+            }
             val payload = JSONObject().apply {
                 put(
                     "system_instruction",
@@ -94,10 +101,9 @@ class GeminiClient(private val configStore: GeminiConfigStore) {
                         JSONArray().put(
                             JSONObject().put(
                                 "text",
-                                "You are Gemini on a Wear OS smartwatch with live web search. " +
+                                "You are Gemini on a Wear OS smartwatch. $searchInstruction " +
                                     "ALWAYS reply in $languageName, briefly, clearly and directly " +
-                                    "(maximum 2-3 short sentences, no markdown or long lists). " +
-                                    "For weather, news or current facts, use web search."
+                                    "(maximum 2-3 short sentences, no markdown or long lists)."
                             )
                         )
                     )
